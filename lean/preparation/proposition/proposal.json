@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $n\\ge 2$, write its prime factorization as $n=\\prod_{i=1}^k p_i^{a_i}$ and its radical as $R=\\operatorname{rad}(n)=\\prod_{i=1}^k p_i$.",
+      "id": "prime-radical",
+      "lean_fragment": "def zelinskyRadical (n : ℕ) : ℕ :=\n  ∏ p ∈ n.primeFactors, p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B$ be the set of such $n$ for which\n$$\np_i^{a_i+1}<2R\\qquad\\text{for every }i=1,\\ldots,k.\n$$",
+      "id": "all-components",
+      "lean_fragment": "def zelinskyRadicalComponentSet : Set ℕ :=\n  {n | 2 ≤ n ∧ ∀ p ∈ n.primeFactors,\n    (p : ℝ) ^ (n.factorization p + 1) < 2 * zelinskyRadical n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\ge 1$ put $B(x)=|\\{n\\in B:n\\le x\\}|$.",
+      "id": "inclusive-count",
+      "lean_fragment": "noncomputable def zelinskyRadicalComponentCount (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter (fun n => n ∈ zelinskyRadicalComponentSet)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zelinsky asked for an asymptotic formula for $B(x)$. Is its leading term $(1-\\log 2)x$, that is,\n$$\n\\lim_{x\\to\\infty}\\frac{B(x)}{x}=1-\\log 2\\;?\n$$",
+      "id": "leading-asymptotic",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto (fun X : ℕ => (zelinskyRadicalComponentCount X : ℝ) / X)\n    atTop (𝓝 (1 - Real.log 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c8f5c26fd8c14e5b385af306924c7c0c0927ba7",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks whether the inclusive count divided by the cutoff tends to 1 − log 2 for the paper's strict bound at multiplier two.",
+      "credit": "Joshua Zelinsky posed the asymptotic question in arXiv:2005.12115v5, §3, page 9, using the radical defined in §1, page 1. The fixed TrureTuring theorem supplies the leading constant.",
+      "motivation": "The count measures how often the radical simultaneously bounds every prime-power component of an integer. It also supplies the denominator in the paper's Conjectures 10, 12 and 14.",
+      "statement": "For an integer $n\\ge 2$, write its prime factorization as $n=\\prod_{i=1}^k p_i^{a_i}$ and its radical as $R=\\operatorname{rad}(n)=\\prod_{i=1}^k p_i$. Let $B$ be the set of such $n$ for which\n$$\np_i^{a_i+1}<2R\\qquad\\text{for every }i=1,\\ldots,k.\n$$\nFor $x\\ge 1$ put $B(x)=|\\{n\\in B:n\\le x\\}|$. Zelinsky asked for an asymptotic formula for $B(x)$. Is its leading term $(1-\\log 2)x$, that is,\n$$\n\\lim_{x\\to\\infty}\\frac{B(x)}{x}=1-\\log 2\\;?\n$$",
+      "title": "Zelinsky’s question on the asymptotic count of integers with bounded radical components"
+    },
+    "zh": {
+      "contribution": "目标把每个幂项的严格上界固定为根积的两倍，询问包含右端点的计数除以上界后是否趋于 1 − log 2。",
+      "credit": "Joshua Zelinsky 在 arXiv:2005.12115v5 第 3 节第 9 页提出渐近式问题，根积定义见第 1 节第 1 页。主项常数来自固定版本的 TrureTuring 定理。",
+      "motivation": "这个计数衡量根积能同时约束整数所有素因子幂项的频率，并且是论文猜想 10、12 和 14 的分母。",
+      "statement": "对整数 $n\\ge 2$，将其素因数分解写成 $n=\\prod_{i=1}^k p_i^{a_i}$，并令根积 $R=\\operatorname{rad}(n)=\\prod_{i=1}^k p_i$。令 $B$ 为满足下述条件的整数 $n$ 的集合。\n$$\np_i^{a_i+1}<2R\\qquad\\text{对每个 }i=1,\\ldots,k.\n$$\n对 $x\\ge 1$，令 $B(x)=|\\{n\\in B:n\\le x\\}|$。Zelinsky 询问 $B(x)$ 的渐近式。它的主项是否为 $(1-\\log 2)x$，即是否有\n$$\n\\lim_{x\\to\\infty}\\frac{B(x)}{x}=1-\\log 2\\;?\n$$",
+      "title": "Zelinsky 关于满足根积约束的整数计数渐近式的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-103048-F1BC-ZelinskyRadicalComponentDensity",
+  "review_scope": {
+    "boundary_cases": "The count includes its right endpoint, strict comparison excludes equality, X = 0 has no effect on the limit, and adding the empty factorization at n = 1 changes the normalized count by a term tending to zero.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts that the real ratio of the count to its cutoff tends to 1 − log 2, giving the requested leading asymptotic because the constant is positive.",
+      "correspondence": "The four frozen clauses track the radical, all component inequalities, inclusive counting and the limit. At real cutoffs the count is unchanged by taking the floor, and the floor divided by the real cutoff tends to one.",
+      "definitions": "The radical multiplies distinct primes, the component exponent is its valuation plus one, and the count filters the closed interval of natural numbers by the universal component predicate.",
+      "hypotheses": "The variable n is an integer at least two, primes are exactly the divisors in its prime factorization, and the bound is strictly below twice its radical. The limit uses cutoffs tending to infinity.",
+      "reviewer": "site-review-UNCke9Dc9pRbFlWCDDtMzeGDNyAgr57fK--qyIOAS_o",
+      "scope": "This target answers the unnumbered asymptotic question for B. The paper's nearby zero-density sentence is an assertion contradicted by the answer. The intersection conjectures have their own target statements.",
+      "source_statement": "The unnumbered question in §3 of Joshua Zelinsky's arXiv:2005.12115v5, page 9, asks for an asymptotic for B(x) immediately after defining B and the inclusive count S(x). The frozen reading proposes the leading constant from TrureTuring."
+    },
+    "dependencies": "The target uses Mathlib factorization, finite sets, the real logarithm, and filter convergence. The cited TrureTuring declaration is used in the proof adapter at multiplier two.",
+    "domains": "The set is over natural integers n at least two. The frozen cutoff X is natural, the paper count extends to real cutoffs by the floor, and the ratio and logarithm live in the reals.",
+    "nonvacuity": "The paper gives 105 as a member of B, while the prime 2 fails by equality. The limit fixes the concrete positive leading coefficient 1 − log 2.",
+    "preparer": "site-publication-8c8f5c26fd8c14e5b385af306924c7c0c0927ba7",
+    "reviewer": "site-review-UNCke9Dc9pRbFlWCDDtMzeGDNyAgr57fK--qyIOAS_o",
+    "source_sha256": "3fcf196f231a932f73cd64f7e8c17fb75fa4b5e08b59249f1bbb16c160ca88cd",
+    "target_digest": "e8fc8545152d66443447915266908cbfc711841a95cb2301c083c73e5e2c59f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "§3, printed p. 9, paragraph defining B and asking “It seems natural to ask for an asymptotic for B(x).”",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky asked for the asymptotic in §3. TrureTuring supplied the leading constant and proved the same density for every positive multiplier of the radical. The fixed dossier records ZelinskyRadicalComponentDensity.result. Taking the multiplier to be 2 yields the asymptotic for the set B and contradicts the zero-density assertion in the same paragraph.",
+    "revision": "8c8f5c26fd8c14e5b385af306924c7c0c0927ba7",
+    "sha256": "3fcf196f231a932f73cd64f7e8c17fb75fa4b5e08b59249f1bbb16c160ca88cd"
+  },
+  "source_digest": "3fcf196f231a932f73cd64f7e8c17fb75fa4b5e08b59249f1bbb16c160ca88cd",
+  "sources": {
+    "README.md": {
+      "sha256": "3fcf196f231a932f73cd64f7e8c17fb75fa4b5e08b59249f1bbb16c160ca88cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- The product of the distinct prime factors of `n`. -/\ndef zelinskyRadical (n : ℕ) : ℕ :=\n  ∏ p ∈ n.primeFactors, p\n\n/-- Zelinsky's set B, restricted to n ≥ 2. -/\ndef zelinskyRadicalComponentSet : Set ℕ :=\n  {n | 2 ≤ n ∧ ∀ p ∈ n.primeFactors,\n    (p : ℝ) ^ (n.factorization p + 1) < 2 * zelinskyRadical n}\n\n/-- The inclusive count B(X). -/\nnoncomputable def zelinskyRadicalComponentCount (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter (fun n => n ∈ zelinskyRadicalComponentSet)).card\n\n/-- The leading-term asymptotic asked for in §3 of arXiv:2005.12115v5. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun X : ℕ => (zelinskyRadicalComponentCount X : ℝ) / X)\n    atTop (𝓝 (1 - Real.log 2))\n",
+    "state": "preparing",
+    "target_digest": "e8fc8545152d66443447915266908cbfc711841a95cb2301c083c73e5e2c59f6"
+  },
+  "target_id": "proposition"
+}
