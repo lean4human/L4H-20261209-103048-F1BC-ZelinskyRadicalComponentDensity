@@ -24,6 +24,30 @@
           "value": "这个极限刻画了一个整数的所有素因子幂项同时满足由其根积给出的约束的频率。"
         }
       },
+      "review": {
+        "boundary_cases": "The count includes its right endpoint, strict comparison excludes equality, X = 0 has no effect on the limit, and adding the empty factorization at n = 1 changes the normalized count by a term tending to zero.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts that the real ratio of the count to its cutoff tends to 1 − log 2, giving the requested leading asymptotic because the constant is positive.",
+          "correspondence": "The four frozen clauses track the radical, all component inequalities, inclusive counting and the limit. At real cutoffs the count is unchanged by taking the floor, and the floor divided by the real cutoff tends to one.",
+          "definitions": "The radical multiplies distinct primes, the component exponent is its valuation plus one, and the count filters the closed interval of natural numbers by the universal component predicate.",
+          "hypotheses": "The variable n is an integer at least two, primes are exactly the divisors in its prime factorization, and the bound is strictly below twice its radical. The limit uses cutoffs tending to infinity.",
+          "reviewer": "site-review-UNCke9Dc9pRbFlWCDDtMzeGDNyAgr57fK--qyIOAS_o",
+          "scope": "This target answers the unnumbered asymptotic question for B. The paper's nearby zero-density sentence is an assertion contradicted by the answer. The intersection conjectures have their own target statements.",
+          "source_statement": "The unnumbered question in §3 of Joshua Zelinsky's arXiv:2005.12115v5, page 9, asks for an asymptotic for B(x) immediately after defining B and the inclusive count S(x). The frozen reading proposes the leading constant from TrureTuring."
+        },
+        "dependencies": "The target uses Mathlib factorization, finite sets, the real logarithm, and filter convergence. The cited TrureTuring declaration is used in the proof adapter at multiplier two.",
+        "domains": "The set is over natural integers n at least two. The frozen cutoff X is natural, the paper count extends to real cutoffs by the floor, and the ratio and logarithm live in the reals.",
+        "evidence": {
+          "audit_sha256": "45b6b62f30d8ec1d23d079f78a2ccade070dbcc7e6248f1eb0718b2c06a30861",
+          "owner_pull_request": 1,
+          "proposal_sha256": "913ae9b9a9f3fa2bead61d6ca67b319e6de1ee19adf726d11c4f97591bd6d74c"
+        },
+        "nonvacuity": "The paper gives 105 as a member of B, while the prime 2 fails by equality. The limit fixes the concrete positive leading coefficient 1 − log 2.",
+        "preparer": "site-publication-8c8f5c26fd8c14e5b385af306924c7c0c0927ba7",
+        "reviewer": "site-review-UNCke9Dc9pRbFlWCDDtMzeGDNyAgr57fK--qyIOAS_o",
+        "source_sha256": "3fcf196f231a932f73cd64f7e8c17fb75fa4b5e08b59249f1bbb16c160ca88cd",
+        "target_digest": "e8fc8545152d66443447915266908cbfc711841a95cb2301c083c73e5e2c59f6"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "8c8f5c26fd8c14e5b385af306924c7c0c0927ba7",
         "sha256": "3fcf196f231a932f73cd64f7e8c17fb75fa4b5e08b59249f1bbb16c160ca88cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e8fc8545152d66443447915266908cbfc711841a95cb2301c083c73e5e2c59f6"
     }
   }

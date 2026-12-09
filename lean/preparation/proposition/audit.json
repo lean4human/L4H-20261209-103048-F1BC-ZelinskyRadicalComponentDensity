@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The radical definition is total on the naturals. The set predicate excludes zero and one before either input can affect a count.",
+      "clause": "prime-radical",
+      "conclusion": "The natural-number output of zelinskyRadical is the product of distinct prime factors, which the component test then coerces to a real number.",
+      "definitions": "Nat.primeFactors lists each prime divisor once. Multiplying these primes yields R exactly as defined in the last definition paragraph on PDF page 1.",
+      "dependencies": "The product uses Mathlib's Nat.primeFactors and the finite product notation imported by the frozen target.",
+      "hypotheses": "The factorization uses distinct primes and positive valuations. Membership in primeFactors supplies primality and positive valuation on the declared domain.",
+      "nonvacuity": "At n = 12 the radical takes the factors 2 and 3 once each and gives 6, even though 2 occurs to exponent two in 12.",
+      "quantifiers": "For each natural number n at least two, the product ranges over the full finite collection of primes dividing that n.",
+      "scope_and_credit": "The original radical convention comes from Zelinsky's §1, page 1. The Lean definition encodes that convention for the set in §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails the strict comparison. For n = 2 the only component power is 4 and the bound is also 4, so this n is excluded.",
+      "clause": "all-components",
+      "conclusion": "A candidate belongs to B exactly when every component power is strictly below 2R. Passing the bound for just one prime leaves the universal condition open.",
+      "definitions": "For p in Nat.primeFactors n, Nat.factorization n p gives the exponent a_i. The real power has the natural exponent a_i + 1.",
+      "dependencies": "The predicate uses the registered radical and Mathlib's prime factorization. Coercion to the reals preserves the integer inequality at multiplier two.",
+      "hypotheses": "The admissible n range over all integers at least two, and the cutoff is twice the radical of that same n. No divisibility condition beyond being a prime factor enters the test.",
+      "nonvacuity": "The paper's witness 105 has radical 105 and component powers 9, 25 and 49, each strictly below 210. Thus the condition admits a positive integer.",
+      "quantifiers": "For every candidate natural n at least two, membership requires the same inequality for each prime divisor of n.",
+      "scope_and_credit": "Zelinsky's §3, page 9 defines B with the universal condition. The existential condition in the definition of A and Conjecture 1 has separate scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point n = X is counted when it belongs to B. At X = 0 the interval is empty, and at X = 1 the membership condition excludes its only point.",
+      "clause": "inclusive-count",
+      "conclusion": "The filtered interval has cardinality B(X) at a natural cutoff. At any real cutoff x at least one, the same count is obtained at floor(x).",
+      "definitions": "Finset.Icc is the closed natural interval. Filtering by the set predicate and taking the cardinality implements the finite set count on paper page 9.",
+      "dependencies": "The count uses finite interval enumeration and classical decidability of the registered membership predicate in Lean.",
+      "hypotheses": "The counting domain uses positive integers and the previously defined B. The passage from natural cutoffs to real ones uses x at least one.",
+      "nonvacuity": "At cutoff 105 the number 105 belongs to the interval and to B, so it is counted at the endpoint.",
+      "quantifiers": "For every natural cutoff X, each integer from 1 through X is tested for membership in B. The manuscript count is considered for real cutoffs x at least one.",
+      "scope_and_credit": "Zelinsky's page 9 convention S(x) counts elements at most x. The frozen proposition uses S = B on all eligible integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For real x tending to infinity write B(x)/x as B(floor(x))/floor(x) times floor(x)/x once floor(x) is positive. The second factor tends to one. Adding 1 to the count under the empty-factorization convention changes the ratio by 1/x.",
+      "clause": "leading-asymptotic",
+      "conclusion": "Since log 2 is strictly less than 1, the positive limit is equivalent to B(x) asymptotic to (1 − log 2)x. This is the positive proof direction of the frozen target.",
+      "definitions": "Lean coerces the count and X to the reals before division. Real.log is the natural logarithm and the target filter is the neighborhood of 1 minus log 2.",
+      "dependencies": "The frozen statement uses Mathlib's real logarithm and filters. TrureTuring's theorem supplies the proof separately by specializing its positive multiplier to two.",
+      "hypotheses": "This is an unconditional limit statement for the defined B with threshold two. The limit uses eventually positive cutoffs, as required by the ratio.",
+      "nonvacuity": "The proposed limit is strictly positive, since log 2 < 2 − 1, and fixes a specific asymptotic equivalent of this concrete counting function.",
+      "quantifiers": "The cutoff X tends to infinity through the naturals. Convergence means every real neighborhood of the proposed limit contains the ratio for all sufficiently large X.",
+      "scope_and_credit": "Zelinsky posed the unnumbered asymptotic question in §3 on page 9. The leading constant comes from the fixed TrureTuring theorem and contradicts the paper's adjacent zero-density assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "913ae9b9a9f3fa2bead61d6ca67b319e6de1ee19adf726d11c4f97591bd6d74c",
+  "repository": "lean4human/L4H-20261209-103048-F1BC-ZelinskyRadicalComponentDensity",
+  "reviewer_operation": "site-review-UNCke9Dc9pRbFlWCDDtMzeGDNyAgr57fK--qyIOAS_o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Zelinsky's arXiv:2005.12115v5 defines the radical and factorization on page 1. Page 9 defines B by the strict inequality for every component, defines S(x) by inclusive counting, and asks for an asymptotic for B(x). All of these requirements appear in the frozen manuscript and Target. The specialization to a positive leading coefficient is attributed to the fixed TrureTuring declaration. The real-cutoff formulation follows from flooring, and the convention at 1 changes the count by at most one. The page 9 zero-density assertion concerns the same B and is contradicted by the asymptotic. The adjacent intersection conjectures and the existential component conjecture state distinct propositions.",
+  "source_digest": "3fcf196f231a932f73cd64f7e8c17fb75fa4b5e08b59249f1bbb16c160ca88cd",
+  "target_id": "proposition"
+}
